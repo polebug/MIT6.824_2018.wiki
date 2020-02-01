@@ -14,9 +14,20 @@
 ## Part I: leader election
 
 ### 选举流程
-![Figure 4 From Paper]()
+论文中的 5.1 和 5.2 已把选举机制说的很明白了，这里做个简单翻译&总结。
 
-论文中的 5.1 和 5.2 已说的很明白，这里做个简单总结
+![Figure 4 From Paper]()
+根据论文中的 Figure 4 状态转换图，可知`Follower`，`Candidate`，`Leader`三种状态的转换关系：
+
+1. **初始时**，节点均为 `Follower`，它们从固定间隔（例如150-300毫秒）中随机一个选举超时时间(election timeouts)。
+
+2. 第一个选举超时的 Follower 成为 `Candidate`，它的 term + 1，投票给自己，并且向集群中的其他节点并行地发出投票请求(`RequestVote RPC`)。
+
+3. 在选举期间，Candidate 可能会有三种转换：
+    * 赢得选举，升为 `Leader`。如果 Candidate 在同一任期内得到了大多数节点的票数(> 1/2)，则将赢得选举，成为 Leader，紧接着它给其他节点发送心跳消息(`empty AppendEntries RPC`)来阻止其他节点的选举。
+    * 退为 `Follower`。等待其他节点投票时，收到了另外一个自称 Leader 节点的心跳，
+
+
 
 ### 代码实现
 
