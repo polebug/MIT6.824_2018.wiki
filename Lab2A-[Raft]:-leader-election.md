@@ -9,11 +9,8 @@
 1. `TestInitialElection2A`：模拟集群网络正常的情况
 2. `TestReElection2A`：模拟集群网络出现问题的情况
 
-以下分别根据 **leader election** 和 **heartbeats** 的原理以及实现进行说明。
+## Leader 选举的原理
 
-## Part I: leader election
-
-### 原理
 论文中的 5.1 和 5.2 已把选举机制说的很明白了，这里做个简单翻译&总结。
 
 ![Figure 4 From Paper]()  
@@ -30,10 +27,14 @@
 
 4. Leader 状态下，如果收到其他节点的 RPC 通信时发现有更高的任期，则回退到 `Follower` 状态。
 
+## 实现
 
+根据 Paper 和 Lab2A 中 Hints 的指引，可一步步的实现要求。这里分为几个模块讲解代码：  
+* 选举
+* 投票
+* 心跳
+* 其他细节
 
-### 代码实现
-
-## Part II: heartbeats
+### 选举
 
 
